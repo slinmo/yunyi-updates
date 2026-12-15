@@ -1,0 +1,7 @@
+{
+  "version": "0.5.7",
+  "file": "https://github.com/slinmo/yunyi-updates/releases/download/v0.5.7/yunyi-setup-0.5.7.exe",
+  "size": 115469300,
+  "notes": "0.5.7：内置 GitHub 公网更新源；修复目标/阶段/周进度口径；主程序与 MCP 同时写入不再互相覆盖；MCP 重排会合并重复实例；修复导出成功提示；同步最新 MCP 代码。",
+  "releasedAt": "2026-12-15T05:30:45.765Z"
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>云忆 YUNYI · 更新站</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0b1119; --card: #17212f; --ink: #e6eef9; --muted: #8fa1b8; --accent: #5aa2e8; --line: #2a3d55; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(1200px 600px at 70% -10%, #123052 0%, var(--bg) 60%);
+      color: var(--ink); font: 15px/1.7 "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif; }
+    main { width: min(640px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 32px; box-shadow: 0 20px 60px #0008; }
+    h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .5px; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    .status { color: var(--muted); }
+    .ver { color: var(--accent); font-weight: 600; }
+    .notes { margin: 12px 0 24px; padding: 12px 14px; background: #0f1826; border: 1px solid var(--line); border-radius: 10px; color: #c8d6e8; white-space: pre-wrap; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--accent); color: #08131f; font-weight: 700; text-decoration: none; }
+    .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+    ol { color: var(--muted); padding-left: 20px; }
+    .small { font-size: 12.5px; color: #6f8199; margin-top: 24px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>云忆 YUNYI</h1>
+    <p class="sub">把最终目的钉在桌面上，把今天缩到三件事。</p>
+    <div id="status" class="status">正在读取版本信息…</div>
+    <p id="notes" class="notes" hidden></p>
+    <a id="download" class="btn" href="#" aria-disabled="true">下载安装包</a>
+    <ol>
+      <li>下载并双击 <code>yunyi-setup-*.exe</code> 安装（Windows 提示未知发布者时点「更多信息 → 仍要运行」）。</li>
+      <li>装好后第一次打开，软件就已经内置本更新源，后续启动会自动检查新版本。</li>
+      <li>也可以在「设置 → 自动更新」里点「检查更新」。</li>
+    </ol>
+    <p class="small">安装包与 <code>latest.json</code> 托管在 <a id="repo" href="https://github.com/slinmo/yunyi-updates">GitHub</a>；数据只存在你自己的电脑上。</p>
+  </main>
+  <script>
+    (async () => {
+      const status = document.getElementById('status');
+      const notes = document.getElementById('notes');
+      const btn = document.getElementById('download');
+      try {
+        const res = await fetch('latest.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const m = await res.json();
+        status.innerHTML = `最新版本：<span class="ver">v${escapeHtml(m.version)}</span>`;
+        if (m.notes) { notes.textContent = m.notes; notes.hidden = false; }
+        if (m.file) { btn.href = m.file; btn.removeAttribute('aria-disabled'); }
+      } catch (err) {
+        status.textContent = '暂时读不到版本信息，请稍后刷新页面。';
+      }
+    })();
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+  </script>
+</body>
+</html>
